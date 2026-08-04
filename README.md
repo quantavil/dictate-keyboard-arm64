@@ -1,4 +1,4 @@
-# floris-dict-keyboard — arm64 builds
+# floris-dict-keyboard
 
 Signed `arm64-v8a` APK builds of floris-dict-keyboard, an on-device dictation keyboard for
 Android.
