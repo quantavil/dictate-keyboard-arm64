@@ -139,9 +139,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            printf 'Unofficial `arm64-v8a` build of floris-dict-keyboard `%s`.\n\n' "$TAG"
-            printf '> Signed with a personal key, **not** the Play Store key. If you have the\n'
-            printf '> Play Store version installed, uninstall it first — app data will be lost.\n\n'
+            printf 'floris-dict-keyboard `%s`, built for `arm64-v8a`.\n\n' "$TAG"
             printf 'Apache-2.0. Source unmodified; only the ABI filter differs.\n'
           } > notes.md
           gh release create "$TAG" "floris-dict-keyboard-$TAG-arm64-v8a.apk" \

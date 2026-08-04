@@ -15,6 +15,5 @@ Manual run: **Actions → Build arm64 release → Run workflow**.
 
 ## Notes
 
-- Signed with a personal key — uninstall any Play Store build first, or it won't install.
 - `arm64-v8a` only, ~25 MB smaller. Covers phones from roughly 2016 onward.
-- Apache-2.0. Unofficial personal build.
+- Apache-2.0.
