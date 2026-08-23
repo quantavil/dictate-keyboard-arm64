@@ -17,3 +17,6 @@ Manual run: **Actions → Build arm64 release → Run workflow**.
 
 - `arm64-v8a` only, ~25 MB smaller. Covers phones from roughly 2016 onward.
 - Apache-2.0.
+
+---
+<sub>Upstream repository: [DevEmperor/DictateKeyboard](https://github.com/DevEmperor/DictateKeyboard)</sub>
