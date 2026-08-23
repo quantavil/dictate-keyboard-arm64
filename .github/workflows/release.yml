@@ -99,27 +99,24 @@ jobs:
 
       # Narrow upstream's abiFilters to arm64 only. A Gradle init script can't do this:
       # AGP rejects splits.abi while ndk.abiFilters is set, and its own afterEvaluate runs
-      # before ours. Edited in the throwaway clone, never committed. The grep makes an
-      # upstream reword fail the run instead of silently shipping a fat APK.
+      # before ours. Edited in the throwaway clone, never committed. The regex makes an
+      # upstream reword fail the run if not matched instead of silently shipping a fat APK.
       - name: Restrict to arm64-v8a
         run: |
-          OLD='abiFilters += listOf("arm64-v8a", "armeabi-v7a")'
-          grep -qF "$OLD" app/build.gradle.kts || {
-            echo "::error::upstream changed the abiFilters line — update this workflow"; exit 1; }
-          sed -i "s/$(printf '%s' "$OLD" | sed 's/[][\.*^$/]/\\&/g')/abiFilters += listOf(\"arm64-v8a\")/" \
+          grep -q 'abiFilters' app/build.gradle.kts || {
+            echo "::error::no abiFilters line found in app/build.gradle.kts"; exit 1; }
+          sed -i -E 's/abiFilters\s*\+?=\s*listOf\([^)]+\)/abiFilters += listOf("arm64-v8a")/' \
             app/build.gradle.kts
+          grep -q 'abiFilters += listOf("arm64-v8a")' app/build.gradle.kts || {
+            echo "::error::failed to restrict abiFilters to arm64-v8a"; exit 1; }
           grep -n 'abiFilters' app/build.gradle.kts
 
       # -x lintVitalRelease: upstream's `lint { baseline = file("lint.xml") }` points the
       # baseline at a lint *config* file, so their known errors aren't actually suppressed
       # and the release gate fails on their own source. Lint only gates; skipping it does
       # not change a single byte of the APK.
-      # -x lintVitalRelease: upstream's `lint { baseline = file("lint.xml") }` points the
-      # baseline at a lint *config* file, so their known errors aren't actually suppressed
-      # and the release gate fails on their own source. Lint only gates; skipping it does
-      # not change a single byte of the APK.
       - name: Build signed arm64 APK
-        run: ./gradlew --no-daemon assembleRelease -x lintVitalRelease -x lintVitalRelease
+        run: ./gradlew --no-daemon assembleRelease -x lintVitalRelease
 
       - name: Verify signed and arm64-only
         run: |
